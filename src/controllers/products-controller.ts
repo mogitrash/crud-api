@@ -17,7 +17,7 @@ export const productsController: FastifyPluginCallback = (fastify, opts, done) =
     const res = z.uuidv4().safeParse(productId);
 
     if (res.error) {
-      reply.code(400).send({
+      return reply.code(400).send({
         message: `Invalid product id.`,
       });
     }
@@ -103,7 +103,7 @@ export const productsController: FastifyPluginCallback = (fastify, opts, done) =
 
     products.delete(productId);
 
-    reply.code(204).send();
+    return reply.code(204).send();
   });
 
   done();

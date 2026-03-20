@@ -13,10 +13,10 @@
   "license": "ISC",
   "author": "",
   "type": "module",
-  "main": "index.js",
+  "main": "dist/index.js",
   "scripts": {
-    "dev": "nodemon --exec tsx ./src/index.ts",
-    "start": "tsx ./src/index.ts"
+    "start:dev": "nodemon --exec tsx ./src/index.ts",
+    "start:prod": "tsc && node dist/index.js"
   },
   "dependencies": {
     "dotenv": "^17.3.1",
