@@ -78,9 +78,33 @@ export const productsController: FastifyPluginCallback = (fastify, opts, done) =
 
       products.set(productId, newProduct);
 
-      reply.code(201).send(newProduct);
+      reply.code(200).send(newProduct);
     },
   );
+
+  fastify.delete<{ Params: { productId: string } }>('/products/:productId', (req, reply) => {
+    const { productId } = req.params;
+
+    const uuidRes = z.uuidv4().safeParse(productId);
+
+    if (!uuidRes.success) {
+      return reply.code(400).send({
+        message: `Invalid product id.`,
+      });
+    }
+
+    const hasProduct = products.has(productId);
+
+    if (!hasProduct) {
+      return reply.code(404).send({
+        message: `Product with id ${productId} not found.`,
+      });
+    }
+
+    products.delete(productId);
+
+    reply.code(204).send();
+  });
 
   done();
 };
