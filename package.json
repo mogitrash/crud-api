@@ -16,7 +16,8 @@
   "main": "dist/index.js",
   "scripts": {
     "start:dev": "nodemon --exec tsx ./src/index.ts",
-    "start:prod": "tsc && node dist/index.js"
+    "start:prod": "tsc && node dist/index.js",
+    "test": "vitest"
   },
   "dependencies": {
     "dotenv": "^17.3.1",
@@ -29,6 +30,7 @@
     "@types/node": "^25.5.0",
     "nodemon": "^3.1.14",
     "ts-node": "^10.9.2",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.0"
   }
 }
